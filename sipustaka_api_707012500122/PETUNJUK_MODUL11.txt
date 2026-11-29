@@ -1,0 +1,24 @@
+﻿PROJECT MODUL 11 BAGIAN F
+Nama: Muhammad Fadhil Cholilullah | NIM 707012500122
+Source aplikasi berasal dari ZIP yang diberikan; app/routes/config/migrations tidak diubah.
+Hasil nyata 36 request: 36 lulus, 0 gagal.
+Skenario gagal: tidak ada.
+Screenshot GUI dan log Newman berasal dari dua run nyata terpisah pada 28 November 2026.
+Setiap run menggunakan database SQLite baru; database utama tidak direset.
+Collection asli memeriksa status HTTP; pembahasan dan batas bukti ada di jurnal.
+
+PENYIAPAN
+composer install
+Salin .env.example ke .env dan sesuaikan database lokal.
+php artisan key:generate
+php artisan migrate
+Jangan gunakan migrate:fresh pada database yang sudah berisi data.
+Untuk pengulangan bukti, buat file SQLite pengujian baru dan arahkan .env ke file tersebut.
+Jalankan server dengan batas upload PHP lebih dari 8 MB (run bukti: 16M/20M).
+Collection_Localhost memakai port 8012; sesuaikan jika perlu.
+Impor collection JSON di postman/ atau dari folder postman jalankan:
+newman run Collection_Localhost.postman_collection.json --working-dir . --reporters cli,json
+Untuk GUI, atur working directory ke folder postman agar fixtures/ terbaca.
+Source tidak menyertakan vendor, .env, atau database pengujian.
+Alamat remote GitHub: https://github.com/muhammadfadhilc/PABW_TA06
+Source Modul 11 di alamat tersebut belum diverifikasi atau dipublikasikan pada pekerjaan ini.
